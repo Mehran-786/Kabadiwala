@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Today's scrap rates | Online Kabadiwala</title>
+  <link rel="icon" href="/img/logo-mark.png" type="image/png">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/rates.css">
+  <script src="/vendor/chart.umd.min.js" defer></script>
+  <script type="module" src="/js/rates.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main id="main" class="container page">
+    <div class="page-header">
+      <h1>Today's scrap rates</h1>
+      <p class="muted small" id="updated"></p>
+    </div>
+    <p>Market guide prices per kg set by our team. Collectors bid their own rates, often close to these.</p>
+
+    <div class="card">
+      <div class="rates-tools">
+        <div>
+          <label for="search">Search material</label>
+          <input type="search" id="search" placeholder="e.g. copper">
+        </div>
+        <div>
+          <label for="sort">Sort by</label>
+          <select id="sort">
+            <option value="name">Name (A to Z)</option>
+            <option value="high">Rate (high to low)</option>
+            <option value="low">Rate (low to high)</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Rate per kg for each material</caption>
+          <thead><tr><th scope="col">Material</th><th scope="col" class="num">Rate per kg</th><th scope="col" class="num">10 kg is worth</th></tr></thead>
+          <tbody id="rates-body"><tr><td colspan="3" class="loading">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Rates at a glance</h2>
+      <div class="chart-box"><canvas id="rates-chart" role="img" aria-label="Bar chart of rate per kg by material"></canvas></div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>

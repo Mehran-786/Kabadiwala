@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wallet | Online Kabadiwala</title>
+  <link rel="icon" href="/img/logo-mark.png" type="image/png">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/seller-wallet.css">
+  <script type="module" src="/js/seller-wallet.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main id="main" class="container page">
+    <div class="page-header"><h1>Wallet</h1></div>
+    <p class="alert alert-info small">This is a demo wallet in rupees. No real money moves.</p>
+
+    <div class="grid grid-2">
+      <section class="card balance-card" aria-labelledby="bal-title">
+        <h2 id="bal-title">Balance</h2>
+        <p class="balance" id="balance">…</p>
+        <form id="withdraw-form" class="withdraw-form" novalidate>
+          <div>
+            <label for="amount">Withdraw amount (Rs)</label>
+            <input type="number" id="amount" min="1" step="1" required>
+          </div>
+          <button type="submit" class="btn btn-outline">Withdraw</button>
+        </form>
+      </section>
+      <section class="card" aria-labelledby="sales-title">
+        <h2 id="sales-title">Sales</h2>
+        <div id="sales"><p class="loading">Loading…</p></div>
+      </section>
+    </div>
+
+    <section aria-labelledby="approve-title">
+      <h2 id="approve-title">Waiting for your approval</h2>
+      <div id="awaiting"><p class="loading">Loading…</p></div>
+    </section>
+
+    <section class="card" aria-labelledby="ledger-title">
+      <h2 id="ledger-title">Wallet history</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Date</th><th scope="col">Type</th><th scope="col">Details</th><th scope="col" class="num">Amount</th></tr></thead>
+          <tbody id="ledger"><tr><td colspan="4" class="loading">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>

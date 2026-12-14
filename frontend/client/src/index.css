@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #3a7f26;
+  --color-brand-dark: #2f6b1f;
+  --color-ink: #10231a;
+  --color-paper: #f6f3e8;
+  --color-mint: #e6f6c4;
+  --color-lime: #c9f36b;
+  --color-sun: #f2b544;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --animate-rise: rise .5s cubic-bezier(.2, .8, .2, 1) backwards;
+  --animate-fade: fade .6s ease backwards;
+  --animate-grow: grow .9s cubic-bezier(.2, .8, .2, 1) .2s backwards;
+
+  @keyframes grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink antialiased;
+  }
+}
+
+/* Children of a .stagger box rise in one after another. */
+@layer utilities {
+  .stagger > * { animation: var(--animate-rise); }
+  .stagger > :nth-child(2) { animation-delay: 70ms; }
+  .stagger > :nth-child(3) { animation-delay: 140ms; }
+  .stagger > :nth-child(n+4) { animation-delay: 210ms; }
+  tbody tr { animation: var(--animate-rise); }
+  tbody tr:nth-child(2) { animation-delay: 35ms; }
+  tbody tr:nth-child(3) { animation-delay: 70ms; }
+  tbody tr:nth-child(4) { animation-delay: 105ms; }
+  tbody tr:nth-child(n+5) { animation-delay: 140ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+}

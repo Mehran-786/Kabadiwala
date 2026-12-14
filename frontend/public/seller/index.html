@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Online Kabadiwala</title>
+  <link rel="icon" href="/img/logo-mark.png" type="image/png">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/seller-home.css">
+  <script type="module" src="/js/seller-home.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main id="main" class="container page">
+    <div class="page-header">
+      <h1 id="greeting">Dashboard</h1>
+      <a class="btn btn-accent" href="/seller/new-listing.html" id="new-btn">New listing</a>
+    </div>
+    <div id="approval-banner"></div>
+
+    <div class="grid grid-4">
+      <div class="card stat"><div class="value" id="s-balance">…</div><div class="label">Wallet balance</div></div>
+      <div class="card stat"><div class="value" id="s-open">…</div><div class="label">Active listings</div></div>
+      <div class="card stat"><div class="value" id="s-sales">…</div><div class="label">Completed sales</div></div>
+      <div class="card stat"><div class="value" id="s-kg">…</div><div class="label">Scrap recycled</div></div>
+    </div>
+
+    <section class="card" aria-labelledby="todo-title">
+      <h2 id="todo-title">Needs your attention</h2>
+      <ul class="todo-list" id="todo"><li class="loading">Loading…</li></ul>
+    </section>
+
+    <section class="card" aria-labelledby="recent-title">
+      <div class="section-head">
+        <h2 id="recent-title">Recent listings</h2>
+        <a href="/seller/listings.html">See all</a>
+      </div>
+      <div id="recent"><p class="loading">Loading…</p></div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>

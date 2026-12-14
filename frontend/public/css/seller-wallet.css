@@ -1,0 +1,23 @@
+/* seller-wallet.css: wallet page only. */
+
+.balance { font-size: 2.2rem; font-weight: 700; color: var(--green-700); margin-bottom: var(--space-4); }
+.withdraw-form { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: flex-end; }
+.withdraw-form > div { flex: 1 1 180px; }
+
+.approve-card h3 { margin-bottom: var(--space-1); }
+.approve-total { font-size: 1.3rem; font-weight: 700; color: var(--accent-600); }
+
+.amount-in { color: var(--green-700); font-weight: 700; }
+.amount-out { color: var(--red-600); font-weight: 700; }
+
+.sale-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2); padding: var(--space-2) 0; border-bottom: 1px solid var(--border); }
+.sale-row:last-child { border-bottom: 0; }
+
+/* Star rating: radio buttons styled as stars. */
+.stars { display: inline-flex; flex-direction: row-reverse; gap: 2px; border: 0; padding: 0; margin: 0; }
+.stars input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.stars label { font-size: 1.6rem; color: #b9c4bd; cursor: pointer; margin: 0; line-height: 1; }
+.stars input:checked ~ label, .stars label:hover, .stars label:hover ~ label { color: var(--accent-500); }
+.stars input:focus-visible + label { outline: 3px solid var(--accent-500); outline-offset: 2px; }
+.rate-form { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-top: var(--space-2); }
+.rate-form input[type="text"] { flex: 1 1 160px; }

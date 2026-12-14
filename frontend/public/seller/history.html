@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales history | Online Kabadiwala</title>
+  <link rel="icon" href="/img/logo-mark.png" type="image/png">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/seller-history.css">
+  <script src="/vendor/chart.umd.min.js" defer></script>
+  <script type="module" src="/js/seller-history.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main id="main" class="container page">
+    <div class="page-header"><h1>Sales history</h1></div>
+    <div id="error"></div>
+    <div class="grid grid-3">
+      <div class="card stat"><div class="value" id="t-amount">…</div><div class="label">Total earned</div></div>
+      <div class="card stat"><div class="value" id="t-count">…</div><div class="label">Completed sales</div></div>
+      <div class="card stat"><div class="value" id="t-kg">…</div><div class="label">Scrap recycled</div></div>
+    </div>
+    <div id="charts" class="grid grid-2">
+      <section class="card"><h2>Earnings by month</h2><div class="chart-box"><canvas id="c-month" role="img" aria-label="Chart of earnings per month"></canvas></div></section>
+      <section class="card"><h2>Earnings by material</h2><div class="chart-box"><canvas id="c-material" role="img" aria-label="Chart of earnings per material"></canvas></div></section>
+    </div>
+    <section class="card" aria-labelledby="tbl-title">
+      <h2 id="tbl-title">By material</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Material</th><th scope="col" class="num">Weight</th><th scope="col" class="num">Earned</th><th scope="col" class="num">Average rate</th></tr></thead>
+          <tbody id="by-material"><tr><td colspan="4" class="loading">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+/* admin-home.css: admin hub only. */
+
+.hub-links { margin-top: var(--space-4); }
+.hub-link { display: block; text-decoration: none; color: var(--text); transition: border-color 0.15s; }
+.hub-link:hover { border-color: var(--green-600); color: var(--text); }
+.hub-link p { margin: 0; color: var(--text-muted); }

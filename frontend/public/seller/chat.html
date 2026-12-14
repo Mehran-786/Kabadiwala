@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat | Online Kabadiwala</title>
+  <link rel="icon" href="/img/logo-mark.png" type="image/png">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/seller-chat.css">
+  <script type="module" src="/js/seller-chat.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main id="main" class="container page">
+    <div class="page-header">
+      <h1>Chat with collector</h1>
+      <a href="#" id="back-link">Back to listing</a>
+    </div>
+    <div id="chat-error"></div>
+    <section class="card chat-card" aria-label="Messages">
+      <ol class="messages" id="messages" aria-live="polite"><li class="loading">Loading messages…</li></ol>
+      <form id="chat-form" class="chat-form">
+        <label for="body" class="visually-hidden">Message</label>
+        <input type="text" id="body" maxlength="1000" placeholder="Type a message" autocomplete="off" required>
+        <button type="submit" class="btn">Send</button>
+      </form>
+    </section>
+    <p class="small muted">New messages appear every few seconds.</p>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>

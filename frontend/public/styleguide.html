@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style guide | Online Kabadiwala</title>
+  <link rel="icon" href="/img/logo-mark.png" type="image/png">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/styleguide.css">
+  <script type="module" src="/js/styleguide.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main id="main" class="container page">
+    <h1>Style guide</h1>
+    <p class="muted">The shared building blocks from <code>css/base.css</code>. Every page uses these instead of its own copies.</p>
+
+    <section class="card" aria-labelledby="sg-colours">
+      <h2 id="sg-colours">Colours</h2>
+      <ul class="swatches">
+        <li><span class="swatch sw-ink"></span>Ink (text, primary buttons) <code>--ink</code></li>
+        <li><span class="swatch sw-lime"></span>Lime (accent buttons) <code>--lime</code></li>
+        <li><span class="swatch sw-lime-soft"></span>Soft lime (panels) <code>--lime-soft</code></li>
+        <li><span class="swatch sw-background"></span>Cream canvas <code>--background</code></li>
+        <li><span class="swatch sw-green-600"></span>Leaf green <code>--green-600</code></li>
+        <li><span class="swatch sw-accent-500"></span>Orange (ratings, focus) <code>--accent-500</code></li>
+        <li><span class="swatch sw-red-600"></span>Red 600 (danger) <code>--red-600</code></li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="sg-type">
+      <h2 id="sg-type">Typography</h2>
+      <h1>Heading 1</h1>
+      <h2>Heading 2</h2>
+      <h3>Heading 3</h3>
+      <p>Body text uses the system font at 16 px with a line height of 1.5. <a href="#sg-type">Links</a> are leaf green and underlined.</p>
+      <p class="muted small">Muted small text for hints and dates.</p>
+    </section>
+
+    <section class="card" aria-labelledby="sg-buttons">
+      <h2 id="sg-buttons">Buttons</h2>
+      <div class="btn-row">
+        <button type="button" class="btn">Primary</button>
+        <button type="button" class="btn btn-accent">Accent</button>
+        <button type="button" class="btn btn-outline">Outline</button>
+        <button type="button" class="btn btn-danger">Danger</button>
+        <button type="button" class="btn btn-small">Small</button>
+        <button type="button" class="btn" disabled>Disabled</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="sg-forms">
+      <h2 id="sg-forms">Forms</h2>
+      <div class="form-grid">
+        <div class="form-row">
+          <label for="sg-name">Full name</label>
+          <input type="text" id="sg-name" placeholder="Ayesha Malik">
+          <p class="hint">Hints sit under the field.</p>
+        </div>
+        <div class="form-row">
+          <label for="sg-email">Email</label>
+          <input type="email" id="sg-email" aria-invalid="true" aria-describedby="sg-email-err" value="not-an-email">
+          <p class="field-error" id="sg-email-err">Enter a valid email</p>
+        </div>
+        <div class="form-row">
+          <label for="sg-select">Material</label>
+          <select id="sg-select"><option>Paper</option><option>Iron</option></select>
+        </div>
+        <div class="form-row">
+          <span class="check"><input type="checkbox" id="sg-check"><label for="sg-check">Repeat every week</label></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="sg-status">
+      <h2 id="sg-status">Status chips</h2>
+      <div class="chip-list" id="sg-chips"></div>
+    </section>
+
+    <section class="card" aria-labelledby="sg-alerts">
+      <h2 id="sg-alerts">Alerts</h2>
+      <div class="alert alert-info">Info: your listing is visible to collectors within 5 km.</div>
+      <div class="alert alert-success">Success: payment released.</div>
+      <div class="alert alert-warning">Warning: your account is waiting for approval.</div>
+      <div class="alert alert-error">Error: collector wallet balance is too low.</div>
+      <button type="button" class="btn btn-outline" id="sg-toast">Show a toast</button>
+    </section>
+
+    <section class="card" aria-labelledby="sg-table">
+      <h2 id="sg-table">Table and stats</h2>
+      <div class="grid grid-3">
+        <div class="card stat"><div class="value">Rs 12,450</div><div class="label">Total sales</div></div>
+        <div class="card stat"><div class="value">86 kg</div><div class="label">Recycled</div></div>
+        <div class="card stat"><div class="value">4.8</div><div class="label">Average rating</div></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Material</th><th scope="col" class="num">Weight</th><th scope="col" class="num">Amount</th></tr></thead>
+          <tbody><tr><td>Iron</td><td class="num">15 kg</td><td class="num">Rs 1,500</td></tr><tr><td>Paper</td><td class="num">6 kg</td><td class="num">Rs 180</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>

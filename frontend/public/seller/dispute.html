@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report a problem | Online Kabadiwala</title>
+  <link rel="icon" href="/img/logo-mark.png" type="image/png">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/seller-dispute.css">
+  <script type="module" src="/js/seller-dispute.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main id="main" class="container page">
+    <div class="dispute-box">
+      <h1>Report a problem with the weighing</h1>
+      <p>If the weights or the total look wrong, tell us. The payment is put on hold until our team decides.</p>
+      <div id="summary" class="card"><p class="loading">Loading…</p></div>
+      <div id="form-error" class="alert alert-error hidden" role="alert"></div>
+      <form id="dispute-form" class="card hidden" novalidate>
+        <div class="form-row">
+          <label for="reason">What went wrong?</label>
+          <textarea id="reason" maxlength="1000" required aria-describedby="reason-hint"></textarea>
+          <p class="hint" id="reason-hint">At least 10 characters. For example: "The scale showed 15 kg but I weighed 20 kg at home."</p>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-danger">Raise dispute</button>
+          <a class="btn btn-outline" href="/seller/wallet.html">Back to wallet</a>
+        </div>
+      </form>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>

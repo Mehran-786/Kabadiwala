@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin hub | Online Kabadiwala</title>
+  <link rel="icon" href="/img/logo-mark.png" type="image/png">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/admin-home.css">
+  <script type="module" src="/js/admin-home.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main id="main" class="container page">
+    <div class="page-header"><h1>Admin hub</h1></div>
+    <div id="hub-error"></div>
+    <div class="grid grid-4" id="hub-stats">
+      <div class="card stat"><div class="value" id="s-pending">…</div><div class="label">Accounts waiting for approval</div></div>
+      <div class="card stat"><div class="value" id="s-disputes">…</div><div class="label">Open disputes</div></div>
+      <div class="card stat"><div class="value" id="s-open">…</div><div class="label">Listings open for bids</div></div>
+      <div class="card stat"><div class="value" id="s-value">…</div><div class="label">Value of completed sales</div></div>
+    </div>
+    <div class="grid grid-2 hub-links">
+      <a class="card hub-link" href="/admin/users.html"><h2>Users</h2><p>Approve businesses and collectors, top up collector wallets.</p></a>
+      <a class="card hub-link" href="/admin/rates.html"><h2>Rates</h2><p>Set today's market rate per kg for each material.</p></a>
+      <a class="card hub-link" href="/admin/disputes.html"><h2>Disputes</h2><p>Read the chat and decide: pay out or cancel.</p></a>
+      <a class="card hub-link" href="/admin/analytics.html"><h2>Analytics</h2><p>Sales, materials and how accurate the AI estimates are.</p></a>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>

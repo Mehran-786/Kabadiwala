@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My listings | Online Kabadiwala</title>
+  <link rel="icon" href="/img/logo-mark.png" type="image/png">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/seller-listings.css">
+  <script type="module" src="/js/seller-listings.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main id="main" class="container page">
+    <div class="page-header">
+      <h1>My listings</h1>
+      <a class="btn btn-accent" href="/seller/new-listing.html">New listing</a>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Filter listings">
+      <button type="button" class="tab" role="tab" data-filter="active" aria-selected="true">Active</button>
+      <button type="button" class="tab" role="tab" data-filter="completed" aria-selected="false">Completed</button>
+      <button type="button" class="tab" role="tab" data-filter="closed" aria-selected="false">Cancelled or expired</button>
+      <button type="button" class="tab" role="tab" data-filter="all" aria-selected="false">All</button>
+    </div>
+    <div id="list" role="tabpanel" aria-live="polite"><p class="loading">Loading…</p></div>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>

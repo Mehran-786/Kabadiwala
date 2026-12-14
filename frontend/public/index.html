@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sell your scrap at a fair, weighed price. Nearby collectors bid, you choose, they weigh it at your door.">
+  <title>Online Kabadiwala: sell scrap at a fair price</title>
+  <link rel="icon" href="/img/logo-mark.png" type="image/png">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <script type="module" src="/js/home.js"></script>
+</head>
+<body class="home">
+  <div id="site-nav"></div>
+  <main id="main">
+
+    <!-- 1. Hero -->
+    <section class="panel hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <p class="eyebrow"><span class="dot"></span>Doorstep scrap pickup, weighed in front of you</p>
+        <h1 id="hero-title">Sell your scrap at&nbsp;a <em>fair, weighed price</em></h1>
+        <p class="lead">List old paper, plastic, metal or e-waste with a few photos. Nearby collectors send sealed bids, you pick the best one, and they weigh it at your door.</p>
+        <div class="btn-row">
+          <a class="pill pill-dark" href="/auth/register.html" id="hero-cta">Start selling</a>
+          <a class="pill pill-line" href="/rates.html">Explore live rates</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-stage">
+          <img class="hero-img bob" src="/img/home/scene-rickshaw.webp" width="1600" height="900"
+               alt="A smiling scrap collector waves from his green cargo rickshaw loaded with sorted cardboard, bottles and copper wire.">
+        </div>
+        <div class="float-card fc-rate pop" data-i="0">
+          <p class="fc-label">Copper today</p>
+          <p class="fc-value" id="hero-copper">Rs —/kg</p>
+          <p class="fc-note">Market rate, updated by our team</p>
+        </div>
+        <div class="float-card fc-steps pop" data-i="1">
+          <p class="fc-label">3 of 3 steps done</p>
+          <ul class="ticklist">
+            <li>Photos uploaded</li>
+            <li>Collector chosen</li>
+            <li>Weighed at door</li>
+          </ul>
+        </div>
+        <div class="float-card fc-pay pop" data-i="3">
+          <span class="coin" aria-hidden="true">Rs</span>
+          <span><strong>Payout approved</strong><br><span class="small">Example: Rs 2,380 to wallet</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live rate ticker -->
+    <section class="ticker" aria-labelledby="ticker-title">
+      <h2 id="ticker-title" class="visually-hidden">Today's market rates</h2>
+      <div class="ticker-track">
+        <ul class="ticker-list" id="rate-strip"><li class="muted">Loading today's rates…</li></ul>
+      </div>
+    </section>
+
+    <!-- 2. Before / after -->
+    <section class="compare wrap" aria-labelledby="compare-title">
+      <p class="rule"><span>Why it matters</span></p>
+      <h2 id="compare-title" class="statement reveal">Haggling at the door creates doubt.<br><span class="soft">We bring a fair price.</span></h2>
+      <div class="compare-grid">
+        <div class="compare-card street reveal from-left">
+          <p class="card-eyebrow">A typical doorstep deal</p>
+          <table class="street-table">
+            <caption class="visually-hidden">Guesses made without a scale</caption>
+            <thead><tr><th scope="col">Material</th><th scope="col">Offer</th><th scope="col">Weighed?</th></tr></thead>
+            <tbody>
+              <tr><td>Copper wire</td><td>"Rs 900 a lot"</td><td class="q">No</td></tr>
+              <tr><td>Newspapers</td><td>"About 10 kg"</td><td class="q">Guess</td></tr>
+              <tr><td>Cardboard</td><td>"Take it or leave it"</td><td class="q">No</td></tr>
+              <tr><td>Old phone</td><td>"Worth nothing"</td><td class="q">No</td></tr>
+            </tbody>
+          </table>
+          <p class="small muted">No rate list, no scale, no record of the deal.</p>
+        </div>
+
+        <div class="connector" aria-hidden="true">
+          <span class="connector-pill">See the difference</span>
+          <svg class="connector-line" viewBox="0 0 4 120" preserveAspectRatio="none"><line x1="2" y1="0" x2="2" y2="120"/></svg>
+          <img class="connector-node" src="/img/logo-mark.png" alt="" width="56" height="56">
+        </div>
+
+        <div class="compare-card smart reveal from-right">
+          <p class="card-eyebrow">With Online Kabadiwala</p>
+          <p class="smart-title">Every kilo has a price.</p>
+          <ul class="bars" id="rate-bars">
+            <li class="muted">Loading rates…</li>
+          </ul>
+          <p class="small smart-note">Today's market rates per kg. Collectors bid against these, and the scale decides the total.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Journey -->
+    <section class="journey wrap" aria-labelledby="how-title">
+      <p class="rule"><span>How it works</span></p>
+      <h2 id="how-title" class="statement reveal">Trust at every step.</h2>
+      <ol class="journey-grid">
+        <li class="step-card reveal" data-i="0">
+          <div class="step-art art-lime"><img src="/img/home/scene-phone.webp" width="900" height="1125" loading="lazy" alt="A seller sits cross-legged and checks her phone next to a bundle of cardboard."></div>
+          <span class="step-no">01</span>
+          <h3>Snap and list</h3>
+          <p>Take photos from the top, sides and your gate. Our AI suggests the material and weight.</p>
+        </li>
+        <li class="step-card reveal" data-i="1">
+          <div class="step-art art-cream verified">
+            <img src="/img/home/collector-verified.webp" width="560" height="560" loading="lazy" alt="A bearded collector in an olive beanie gives a thumbs up.">
+            <span class="badge">Verified · rated by sellers</span>
+          </div>
+          <span class="step-no">02</span>
+          <h3>Get sealed bids</h3>
+          <p>Verified collectors nearby bid their own rate per kg. No one sees anyone else's bid.</p>
+        </li>
+        <li class="step-card reveal" data-i="2">
+          <div class="step-art art-cream"><img src="/img/home/scene-weighing.webp" width="1200" height="900" loading="lazy" alt="The collector weighs a bundle of newspapers on a hanging scale while the seller gives a thumbs up."></div>
+          <span class="step-no">03</span>
+          <h3>Weighed at your door</h3>
+          <p>Pick the best offer. The collector comes to your pin and weighs everything in front of you.</p>
+        </li>
+        <li class="step-card reveal" data-i="3">
+          <div class="step-art art-dark">
+            <ul class="receipt">
+              <li><span>Weighed</span><strong>17.6 kg</strong></li>
+              <li><span>Seller approved</span><strong>Yes</strong></li>
+              <li><span>Wallet credited</span><strong class="money">Rs 2,380</strong></li>
+            </ul>
+            <p class="receipt-note">Example payout summary</p>
+          </div>
+          <span class="step-no">04</span>
+          <h3>Approve and get paid</h3>
+          <p>You approve the total, the wallet pays you, and you can open a dispute if something is wrong.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 4. Materials -->
+    <section class="materials wrap" aria-labelledby="mat-title">
+      <p class="rule"><span>What we pick up</span></p>
+      <h2 id="mat-title" class="statement reveal">Eight materials. <span class="soft">One fair rate list.</span></h2>
+      <ul class="mat-grid" id="mat-grid"></ul>
+      <p class="mat-more"><a class="pill pill-dark" href="/rates.html">See all rates and history</a></p>
+    </section>
+
+    <!-- 5. Photo CTA -->
+    <section class="cta wrap" aria-labelledby="cta-title">
+      <div class="cta-frame">
+        <img class="cta-img" id="cta-img" src="/img/home/scene-handover.webp" width="1800" height="1013" loading="lazy"
+             alt="At her gate, a seller hands a tied bundle of cardboard to the collector.">
+        <div class="cta-card" id="cta-card">
+          <h2 id="cta-title">Clear your space.<br><em>Get paid fairly.</em></h2>
+          <p>List your scrap with a few photos. You only share your address with the collector you choose.</p>
+          <div class="btn-row">
+            <a class="pill pill-dark" href="/auth/register.html">Sell scrap</a>
+            <a class="pill pill-line" href="/auth/register.html?role=collector">Become a collector</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Businesses and collectors -->
+    <section class="business wrap" aria-labelledby="biz-title">
+      <div class="biz-panel">
+        <img class="biz-img reveal" src="/img/home/scene-business.webp" width="1800" height="784" loading="lazy"
+             alt="Two workers sort cardboard, plastic bottles and metal into green, blue and grey bins.">
+        <div class="biz-grid">
+          <div class="biz-text reveal">
+            <h2 id="biz-title">For factories and companies</h2>
+            <p>Offices, printing presses and factories produce scrap every week. Register as a business, get verified, and set up a weekly pickup that lists itself automatically.</p>
+            <ul class="ticklist ticklist-lg">
+              <li>Weekly repeat listings on the day you choose</li>
+              <li>Sales history and totals by material for your records</li>
+              <li>Verified collectors only, rated by other sellers</li>
+            </ul>
+            <a class="pill pill-dark" href="/auth/register.html?role=business">Register your business</a>
+          </div>
+          <div class="biz-collector reveal">
+            <h3>For collectors</h3>
+            <p>Collectors use the Online Kabadiwala mobile app: a live feed of scrap within 5 km, one-tap bids, navigation to the exact pin, and on-the-spot weighing.</p>
+            <a class="pill pill-line" href="/auth/register.html?role=collector">Register as a collector</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Closing panel with the wordmark -->
+    <section class="closing wrap" aria-labelledby="closing-title">
+      <div class="panel closing-panel">
+        <div class="closing-row">
+          <h2 id="closing-title">Ready when your scrap is.</h2>
+          <div class="btn-row">
+            <a class="pill pill-dark" href="/auth/register.html">Create a free account</a>
+            <a class="pill pill-line" href="/auth/login.html">Log in</a>
+          </div>
+        </div>
+        <p class="wordmark" id="wordmark" aria-label="Kabadiwala">KABADIWALA</p>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>

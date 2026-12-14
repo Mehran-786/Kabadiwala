@@ -1,0 +1,7 @@
+/* seller-listings.css: list of my listings only. */
+
+.listing-card { display: grid; gap: var(--space-2); grid-template-columns: 1fr; }
+@media (min-width: 760px) { .listing-card { grid-template-columns: 2fr 1fr 1fr auto; align-items: center; } }
+.listing-card h2 { font-size: 1.05rem; margin: 0 0 var(--space-1); }
+.listing-card h2 a { text-decoration: none; }
+.listing-card h2 a:hover { text-decoration: underline; }

@@ -1,0 +1,9 @@
+{
+  "outputDirectory": "frontend/public",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" }
+  ],
+  "crons": [
+    { "path": "/api/internal/jobs/run", "schedule": "*/5 * * * *" }
+  ]
+}

@@ -1,0 +1,4 @@
+/* admin-analytics.css: analytics page only. */
+
+.grid + .grid { margin-top: var(--space-4); }
+.logged { color: var(--green-700); font-weight: 600; }

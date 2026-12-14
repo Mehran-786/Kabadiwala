@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analytics | Admin | Online Kabadiwala</title>
+  <link rel="icon" href="/img/logo-mark.png" type="image/png">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/admin-analytics.css">
+  <script src="/vendor/chart.umd.min.js" defer></script>
+  <script type="module" src="/js/admin-analytics.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main id="main" class="container page">
+    <div class="page-header"><h1>Analytics</h1></div>
+    <div id="error"></div>
+
+    <div class="grid grid-4">
+      <div class="card stat"><div class="value" id="k-sales">…</div><div class="label">Completed sales</div></div>
+      <div class="card stat"><div class="value" id="k-value">…</div><div class="label">Total paid to sellers</div></div>
+      <div class="card stat"><div class="value" id="k-ai-error">…</div><div class="label">Average AI weight error</div></div>
+      <div class="card stat"><div class="value" id="k-ai-range">…</div><div class="label">AI range contained the real weight</div></div>
+    </div>
+
+    <div class="grid grid-2">
+      <section class="card"><h2>Listings by status</h2><div class="chart-box"><canvas id="c-status" role="img" aria-label="Chart of listings by status"></canvas></div></section>
+      <section class="card"><h2>Sales in the last 30 days</h2><div class="chart-box"><canvas id="c-sales" role="img" aria-label="Chart of sales per day"></canvas></div></section>
+      <section class="card"><h2>Scrap sold by material (kg)</h2><div class="chart-box"><canvas id="c-material" role="img" aria-label="Chart of kilograms sold per material"></canvas></div></section>
+      <section class="card"><h2>AI estimate error by material</h2><div class="chart-box"><canvas id="c-ai" role="img" aria-label="Chart of AI error percent per material"></canvas></div></section>
+    </div>
+
+    <section class="card" aria-labelledby="log-title">
+      <h2 id="log-title">Log AI accuracy</h2>
+      <p class="small muted">Compares the estimated weight range with the weighed result for a listing. Logging again updates it.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Listing</th><th scope="col">Status</th><th scope="col">Updated</th><th scope="col"><span class="visually-hidden">Action</span></th></tr></thead>
+          <tbody id="candidates"><tr><td colspan="4" class="loading">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>

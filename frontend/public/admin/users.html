@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Users | Admin | Online Kabadiwala</title>
+  <link rel="icon" href="/img/logo-mark.png" type="image/png">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/admin-users.css">
+  <script type="module" src="/js/admin-users.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main id="main" class="container page">
+    <div class="page-header"><h1>Users</h1></div>
+    <div class="tabs" role="tablist" aria-label="Filter users by status">
+      <button type="button" class="tab" role="tab" data-status="pending" aria-selected="true">Pending</button>
+      <button type="button" class="tab" role="tab" data-status="approved" aria-selected="false">Approved</button>
+      <button type="button" class="tab" role="tab" data-status="rejected" aria-selected="false">Rejected</button>
+    </div>
+    <div id="users-list" role="tabpanel" aria-live="polite"><p class="loading">Loading…</p></div>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>
