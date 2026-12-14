@@ -1,9 +1,20 @@
 {
-  "outputDirectory": "frontend/public",
+  "services": {
+    "frontend": {
+      "root": "frontend",
+      "buildCommand": "npm run build",
+      "outputDirectory": "public"
+    },
+    "backend": {
+      "root": "backend",
+      "entrypoint": "api/index.js"
+    }
+  },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api" }
+    { "source": "/api(/.*)?", "destination": { "type": "service", "service": "backend" } },
+    { "source": "/(.*)", "destination": { "type": "service", "service": "frontend" } }
   ],
   "crons": [
-    { "path": "/api/internal/jobs/run", "schedule": "*/5 * * * *" }
+    { "path": "/api/internal/jobs/run", "schedule": "0 3 * * *" }
   ]
 }
