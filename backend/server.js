@@ -44,7 +44,8 @@ function assertConfig(config) {
 // ---------- database start-up ----------
 async function startDatabase(uri) {
   await mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 });
-  await Promise.all(Object.values(mongoose.models).map((m) => m.syncIndexes()));
+  // Creates missing indexes and never deletes any. A failure here must not stop the start-up.
+  await Promise.allSettled(Object.values(mongoose.models).map((m) => m.init()));
   if (!(await Rate.countDocuments())) {
     const rates = [40, 35, 30, 60, 120, 350, 1400, 200]; // same order as MATERIALS
     for (const [i, material] of MATERIALS.entries()) await addRate(material, rates[i]);
