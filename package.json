@@ -2,19 +2,20 @@
   "name": "kabadia",
   "version": "1.0.0",
   "private": true,
-  "description": "Online Kabadiwala: backend (Express), frontend (static pages + React insights page) and database (MongoDB repositories, seeds, scripts)",
   "type": "module",
-  "workspaces": ["backend", "frontend", "database"],
-  "engines": { "node": ">=20.19" },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
   "scripts": {
-    "start": "npm start -w backend",
-    "dev": "npm run dev -w backend",
-    "test": "npm test -w backend && npm test -w frontend",
-    "test:e2e": "npm run build && npm run test:e2e -w backend",
+    "dev": "node backend/tools.js dev",
+    "start": "node backend/server.js",
     "build": "npm run build -w frontend",
-    "client": "npm run dev -w frontend",
-    "seed:demo": "npm run seed:demo -w database",
-    "wallet:reconcile": "npm run wallet:reconcile -w database --",
-    "create-admin": "npm run create-admin -w backend --"
+    "seed": "node backend/tools.js seed",
+    "admin": "node backend/tools.js admin",
+    "reconcile": "node backend/tools.js reconcile"
   }
 }

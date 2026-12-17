@@ -1,9 +1,0 @@
-/* admin-users.css: user management only. */
-
-.user-card { display: grid; gap: var(--space-3); grid-template-columns: 1fr; }
-@media (min-width: 800px) { .user-card { grid-template-columns: 2fr 1fr 1.4fr; align-items: center; } }
-.user-card h2 { font-size: 1.05rem; margin-bottom: var(--space-1); }
-.user-meta { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
-.topup-form { display: flex; gap: var(--space-2); align-items: flex-end; }
-.topup-form label { font-size: 0.85rem; }
-.topup-form input { max-width: 140px; }

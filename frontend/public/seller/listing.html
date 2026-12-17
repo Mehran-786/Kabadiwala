@@ -7,11 +7,11 @@
   <link rel="icon" href="/img/logo-mark.png" type="image/png">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/seller-listing.css">
+  <link rel="stylesheet" href="/css/pages.css">
   <script src="/vendor/leaflet/leaflet.js" defer></script>
-  <script type="module" src="/js/seller-listing.js"></script>
+  <script type="module" src="/js/seller.js"></script>
 </head>
-<body>
+<body data-page="seller-listing">
   <div id="site-nav"></div>
   <main id="main" class="container page">
     <div id="page-state"><p class="loading">Loading listing…</p></div>
@@ -44,10 +44,6 @@
             </div>
           </section>
 
-          <section class="card" aria-labelledby="photos-title">
-            <h2 id="photos-title">Photos</h2>
-            <div class="gallery" id="gallery"></div>
-          </section>
         </div>
 
         <div>

@@ -7,11 +7,11 @@
   <link rel="icon" href="/img/logo-mark.png" type="image/png">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/seller-new-listing.css">
+  <link rel="stylesheet" href="/css/pages.css">
   <script src="/vendor/leaflet/leaflet.js" defer></script>
-  <script type="module" src="/js/seller-new-listing.js"></script>
+  <script type="module" src="/js/seller.js"></script>
 </head>
-<body>
+<body data-page="seller-new-listing">
   <div id="site-nav"></div>
   <main id="main" class="container page">
     <div class="page-header"><h1>List your scrap</h1></div>
@@ -56,24 +56,6 @@
         <p class="hint">Give a rough weight range. The collector weighs it exactly at pickup.</p>
         <div id="items"></div>
         <button type="button" class="btn btn-outline btn-small" id="add-item">Add another material</button>
-      </fieldset>
-
-      <fieldset>
-        <legend>3. Photos</legend>
-        <p class="hint">Photos help collectors bid better. JPEG, PNG or WebP, up to 5 MB each.</p>
-        <div class="photo-grid" id="photos"></div>
-      </fieldset>
-
-      <fieldset id="repeat-box" class="hidden">
-        <legend>4. Weekly pickup (businesses)</legend>
-        <span class="check"><input type="checkbox" id="repeat"><label for="repeat">Repeat this listing every week</label></span>
-        <div class="form-row repeat-day hidden" id="repeat-day-row">
-          <label for="weekday">Day of the week</label>
-          <select id="weekday">
-            <option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option>
-            <option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option>
-          </select>
-        </div>
       </fieldset>
 
       <button type="submit" class="btn btn-accent" id="submit-btn">Post listing</button>
