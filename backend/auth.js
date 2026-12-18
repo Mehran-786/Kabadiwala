@@ -104,6 +104,14 @@ export async function createUser(email, password, info) {
   return user;
 }
 
+// Makes sure an admin account exists. A new account gets this password; an existing
+// account keeps its own password and is only made an admin. Safe to run many times.
+export async function ensureAdmin(email, password, name = 'Administrator') {
+  if (!email || String(password || '').length < 12) throw new Error('Admin password must be at least 12 characters');
+  const user = await one(User, { email: email.trim().toLowerCase() }) || await createUser(email, password, { full_name: name });
+  await User.updateOne({ id: user.id }, { $set: { role: 'admin', verification_status: 'approved' } });
+}
+
 export async function profileOf(userId) {
   const user = await one(User, { id: userId });
   if (!user) return null;

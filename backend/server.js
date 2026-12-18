@@ -10,7 +10,7 @@ import cookieParser from 'cookie-parser';
 import { rateLimit } from 'express-rate-limit';
 import mongoose from 'mongoose';
 import { Rate, Wallet, WalletLedger, MATERIALS, round2 } from './db.js';
-import authRoutes, { loadUser } from './auth.js';
+import authRoutes, { loadUser, ensureAdmin } from './auth.js';
 import listingRoutes, { expireListings } from './listings.js';
 import walletRoutes from './wallet.js';
 import adminRoutes, { recordActivity, addRate } from './admin.js';
@@ -49,6 +49,12 @@ async function startDatabase(uri) {
   if (!(await Rate.countDocuments())) {
     const rates = [40, 35, 30, 60, 120, 350, 1400, 200]; // same order as MATERIALS
     for (const [i, material] of MATERIALS.entries()) await addRate(material, rates[i]);
+  }
+  // The admin account comes from ADMIN_EMAIL / ADMIN_PASSWORD (secret variables on Vercel).
+  const { ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_NAME } = process.env;
+  if (ADMIN_EMAIL && ADMIN_PASSWORD) {
+    await ensureAdmin(ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_NAME || 'Administrator')
+      .catch((err) => console.error('Admin setup failed:', err.message));
   }
   // Create any missing wallet from its ledger (never overwrites one).
   const totals = await WalletLedger.aggregate([{ $group: { _id: '$user_id', total: { $sum: '$amount' } } }]);

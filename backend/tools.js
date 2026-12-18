@@ -1,13 +1,13 @@
 // tools.js: everything you run by hand.
 //   node tools.js dev                        demo server with a temporary database
 //   node tools.js seed                       add demo data to the database in .env
-//   node tools.js admin <email> <password>   create or promote an admin
+//   node tools.js admin [<email> <password>]  create or promote an admin (or use ADMIN_EMAIL / ADMIN_PASSWORD)
 //   node tools.js reconcile [--fix]          check wallet balances against the ledger
 import { pathToFileURL } from 'node:url';
 import mongoose from 'mongoose';
 import { createApp, loadConfig, assertConfig, startJobs } from './server.js';
 import { User, Wallet, WalletLedger, Listing, one, round2 } from './db.js';
-import { createUser } from './auth.js';
+import { createUser, ensureAdmin } from './auth.js';
 import { createListing, placeBid, acceptBid, setStatus, submitWeights } from './listings.js';
 import { approvePayout, sendMessage, raiseDispute, ledgerBalance } from './wallet.js';
 import { topUp } from './admin.js';
@@ -117,10 +117,9 @@ async function withDatabase(task) {
   }
 }
 
-async function makeAdmin(email, password) {
-  if (!email || String(password).length < 12) throw new Error('Use: node tools.js admin <email> <password of 12+ characters>');
-  const user = await one(User, { email: email.toLowerCase() }) || await createUser(email, password, { full_name: 'Administrator' });
-  await User.updateOne({ id: user.id }, { $set: { role: 'admin', verification_status: 'approved' } });
+// Email and password come from the command, or from ADMIN_EMAIL / ADMIN_PASSWORD / ADMIN_NAME.
+async function makeAdmin(email = process.env.ADMIN_EMAIL, password = process.env.ADMIN_PASSWORD) {
+  await ensureAdmin(email, password, process.env.ADMIN_NAME || 'Administrator');
   console.log('Admin account is ready');
 }
 
